@@ -47,10 +47,10 @@ public class ResetTradeStatus extends HttpServlet {
         }
 
         String resetQuery =
-            "UPDATE trades " +
+            "UPDATE users " +
             "SET otherUser = NULL, status = NULL, " +
             "tradeStatus = NULL, cardIDOffered = NULL " +
-            "WHERE username = ? AND otherUser = ? " +
+            "WHERE username = ? " +
             "AND tradeStatus IN ('Accepted', 'Declined')";
 
         try {
@@ -62,7 +62,6 @@ public class ResetTradeStatus extends HttpServlet {
                      connection.prepareStatement(resetQuery)) {
 
                 statement.setString(1, currentUser);
-                statement.setString(2, otherUser);
                 statement.executeUpdate();
             }
 

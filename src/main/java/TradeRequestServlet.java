@@ -102,14 +102,14 @@ public class TradeRequestServlet extends HttpServlet {
         	    			requestingUser.setString(1, friend);
         	    			requestingUser.setString(2, user);
         	    			rowsUpdatedForTrades = requestingUser.executeUpdate();
-        	    			System.out.println("Rows updated in 'trades' table: " + rowsUpdatedForTrades);
+        	    			System.out.println("Rows updated in 'users' table: " + rowsUpdatedForTrades);
         	    			
         	    			// accepting user
         	    			
         	    			acceptingUser.setString(1, user);
         	    			acceptingUser.setString(2, friend);
         	    			rowsUpdatedForTrades = acceptingUser.executeUpdate();
-        	    			System.out.println("Rows updated in 'trades' table: " + rowsUpdatedForTrades);
+        	    			System.out.println("Rows updated in 'users' table: " + rowsUpdatedForTrades);
     					}
     					
     					break;
@@ -122,13 +122,13 @@ public class TradeRequestServlet extends HttpServlet {
     	    			requestingUserInProgress.setString(1, friend);
     	    			requestingUserInProgress.setString(2, user);
     	    			rowsUpdatedForTrades = requestingUserInProgress.executeUpdate();
-    	    			System.out.println("Rows updated in 'trades' table: " + rowsUpdatedForTrades);
+    	    			System.out.println("Rows updated in 'users' table: " + rowsUpdatedForTrades);
     	    			
     	    			// accepting user
     	    			acceptingUserInProgress.setString(1, user);
     	    			acceptingUserInProgress.setString(2, friend);
     	    			rowsUpdatedForTrades = acceptingUserInProgress.executeUpdate();
-    	    			System.out.println("Rows updated in 'trades' table: " + rowsUpdatedForTrades);
+    	    			System.out.println("Rows updated in 'users' table: " + rowsUpdatedForTrades);
     					break;
     					
     				case "declineTradeRequest":
@@ -139,7 +139,7 @@ public class TradeRequestServlet extends HttpServlet {
     					// current user
     					resetUser.setString(1, user);
     					rowsUpdatedForTrades = resetUser.executeUpdate();
-    					System.out.println("Rows updated in 'trades' table: " + rowsUpdatedForTrades);
+    					System.out.println("Rows updated in 'users' table: " + rowsUpdatedForTrades);
     					
     					// other user
     					resetOther.setString(1, friend);

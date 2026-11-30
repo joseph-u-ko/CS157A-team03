@@ -9,24 +9,26 @@
 
 <%
     String currentUser = (String) session.getAttribute("currentUser");
-    String userB = request.getParameter("userB");
-    String cardIDOffered = request.getParameter("cardIDOffered");
 
-    if (userB == null || userB.trim().isEmpty()) {
-        userB = "Friend";
-    }
-
+	String userB = (String) session.getAttribute("userB");
+	String cardIDOfferedString = (String) session.getAttribute("cardIDOffered");
+	int cardIDOffered = -1;
+	if (cardIDOfferedString != null) cardIDOffered = Integer.parseInt(cardIDOfferedString);
     String tradeRequestStatus = null;
     String currentTradeStatus = null;
     String currentCardImageLink = null;
     String otherCardImageLink = null;
-    String otherCardID = null;
+    int otherCardID = -1;
 
     try {
         Class.forName("com.mysql.cj.jdbc.Driver");
         String url = "jdbc:mysql://localhost:3306/poketrader?autoReconnect=true&useSSL=false";
         String user = "root";
         String password = DBPassword.YOUR_PASSWORD;
+        
+        String getUserQuery =
+        	"SELECT otherUser, cardIDOffered " +
+        	"FROM users WHERE username = ?";
 
         String tradeQuery =
             "SELECT status, tradeStatus, cardIDOffered " +
@@ -38,7 +40,21 @@
             "SELECT imageLink FROM cards WHERE cardID = ?";
 
         try (Connection con = DriverManager.getConnection(url, user, password);
+        	 PreparedStatement getUser = con.prepareStatement(getUserQuery);
              PreparedStatement getTrade = con.prepareStatement(tradeQuery)) {
+        	
+        	getUser.setString(1, currentUser);
+        	try (ResultSet userRs = getUser.executeQuery()) {
+        		if (userRs.next()) {
+        		    userB = userRs.getString("otherUser");
+        		    cardIDOffered = userRs.getInt("cardIDOffered");
+
+        		    if (userB == null || userB.trim().isEmpty()) {
+        		        userB = "Friend";
+        		    }
+        		}
+        	}
+        	
             getTrade.setString(1, currentUser);
             getTrade.setString(2, userB);
 
@@ -46,17 +62,13 @@
                 if (tradeRs.next()) {
                     tradeRequestStatus = tradeRs.getString("status");
                     currentTradeStatus = tradeRs.getString("tradeStatus");
-
-                    if (cardIDOffered == null || cardIDOffered.trim().isEmpty()) {
-                        cardIDOffered = tradeRs.getString("cardIDOffered");
-                    }
                 }
             }
 
-            if (cardIDOffered != null && !cardIDOffered.trim().isEmpty()) {
+            if (cardIDOffered != -1) {
                 try (PreparedStatement getCurrentCard =
                          con.prepareStatement(cardImageQuery)) {
-                    getCurrentCard.setInt(1, Integer.parseInt(cardIDOffered));
+                    getCurrentCard.setInt(1, cardIDOffered);
                     try (ResultSet cardRs = getCurrentCard.executeQuery()) {
                         if (cardRs.next()) {
                             currentCardImageLink = cardRs.getString("imageLink");
@@ -71,15 +83,15 @@
                 getOtherTrade.setString(2, currentUser);
                 try (ResultSet otherTradeRs = getOtherTrade.executeQuery()) {
                     if (otherTradeRs.next()) {
-                        otherCardID = otherTradeRs.getString("cardIDOffered");
+                        otherCardID = otherTradeRs.getInt("cardIDOffered");
                     }
                 }
             }
 
-            if (otherCardID != null && !otherCardID.trim().isEmpty()) {
+            if (otherCardID != -1) {
                 try (PreparedStatement getOtherCard =
                          con.prepareStatement(cardImageQuery)) {
-                    getOtherCard.setInt(1, Integer.parseInt(otherCardID));
+                    getOtherCard.setInt(1, otherCardID);
                     try (ResultSet cardRs = getOtherCard.executeQuery()) {
                         if (cardRs.next()) {
                             otherCardImageLink = cardRs.getString("imageLink");
@@ -99,8 +111,7 @@
     boolean tradeDeclined =
         "Declined".equalsIgnoreCase(currentTradeStatus);
     boolean bothCardsSelected =
-        cardIDOffered != null && !cardIDOffered.trim().isEmpty()
-        && otherCardID != null && !otherCardID.trim().isEmpty();
+        cardIDOffered != -1 && otherCardID != -1;
 %>
 
 <html>

@@ -12,7 +12,9 @@
     String currentUser = (String) session.getAttribute("currentUser");
     String userB = request.getParameter("userB");
     String search = request.getParameter("search");
-    String cardIDOffered = request.getParameter("cardIDOffered");
+    String cardIDOfferedString = request.getParameter("cardIDOffered");
+    int cardIDOffered = -1;
+    if (cardIDOfferedString != null) cardIDOffered = Integer.parseInt(cardIDOfferedString);
     String selectionError = null;
 
     if (userB == null || userB.trim().isEmpty()) {
@@ -28,28 +30,58 @@
     }
 
     if ("POST".equalsIgnoreCase(request.getMethod())
-            && cardIDOffered != null
-            && !cardIDOffered.trim().isEmpty()) {
+            && cardIDOffered != -1) {
         String url = "jdbc:mysql://localhost:3306/poketrader?autoReconnect=true&useSSL=false";
         String dbUser = "root";
         String password = DBPassword.YOUR_PASSWORD;
 
+        String getUserQuery =
+            	"SELECT otherUser " +
+            	"FROM users WHERE username = ?";
+        
         String ownedCardQuery =
             "SELECT 1 FROM owns WHERE username = ? AND cardID = ?";
+        String existingCardQuery =
+            "SELECT cardIDOffered FROM users " +
+            "WHERE username = ? AND otherUser = ? FOR UPDATE";
         String updateTradeQuery =
             "UPDATE users SET cardIDOffered = ? " +
+            "WHERE username = ? AND otherUser = ?";
+        String resetOtherStatusQuery =
+            "UPDATE users SET tradeStatus = NULL " +
+            "WHERE username = ? AND otherUser = ?";
+        String resetCurrentStatusQuery =
+            "UPDATE users SET tradeStatus = NULL " +
             "WHERE username = ? AND otherUser = ?";
 
         try {
             Class.forName("com.mysql.cj.jdbc.Driver");
 
             try (Connection con = DriverManager.getConnection(url, dbUser, password);
+               	 PreparedStatement getUser = con.prepareStatement(getUserQuery);
                  PreparedStatement ownedCard = con.prepareStatement(ownedCardQuery);
-                 PreparedStatement updateTrade = con.prepareStatement(updateTradeQuery)) {
+                 PreparedStatement existingCard = con.prepareStatement(existingCardQuery);
+                 PreparedStatement updateTrade = con.prepareStatement(updateTradeQuery);
+                 PreparedStatement resetOtherStatus =
+                     con.prepareStatement(resetOtherStatusQuery);
+                 PreparedStatement resetCurrentStatus =
+                     con.prepareStatement(resetCurrentStatusQuery)) {
 
-                int selectedCardID = Integer.parseInt(cardIDOffered);
+                con.setAutoCommit(false);
+                
+                getUser.setString(1, currentUser);
+            	try (ResultSet userRs = getUser.executeQuery()) {
+            		if (userRs.next()) {
+            		    userB = userRs.getString("otherUser");
+
+            		    if (userB == null || userB.trim().isEmpty()) {
+            		        userB = "Friend";
+            		    }
+            		}
+            	}
+                
                 ownedCard.setString(1, currentUser);
-                ownedCard.setInt(2, selectedCardID);
+                ownedCard.setInt(2, cardIDOffered);
 
                 boolean ownsCard;
                 try (ResultSet ownedCardRs = ownedCard.executeQuery()) {
@@ -58,19 +90,45 @@
 
                 if (!ownsCard) {
                     selectionError = "You cannot select a card you do not own.";
+                    con.rollback();
                 } else {
-                    updateTrade.setInt(1, selectedCardID);
+                    String previousCardID = null;
+                    existingCard.setString(1, currentUser);
+                    existingCard.setString(2, userB);
+
+                    try (ResultSet existingCardRs = existingCard.executeQuery()) {
+                        if (existingCardRs.next()) {
+                            previousCardID = existingCardRs.getString("cardIDOffered");
+                        }
+                    }
+
+                    updateTrade.setInt(1, cardIDOffered);
                     updateTrade.setString(2, currentUser);
                     updateTrade.setString(3, userB);
 
                     int updatedRows = updateTrade.executeUpdate();
                     if (updatedRows == 0) {
                         selectionError = "The trade could not be found.";
+                        con.rollback();
                     } else {
+                        boolean cardChanged = previousCardID == null
+                            || !previousCardID.equals(String.valueOf(cardIDOffered));
+
+                        if (cardChanged) {
+                            resetCurrentStatus.setString(1, currentUser);
+                            resetCurrentStatus.setString(2, userB);
+                            resetCurrentStatus.executeUpdate();
+
+                            resetOtherStatus.setString(1, userB);
+                            resetOtherStatus.setString(2, currentUser);
+                            resetOtherStatus.executeUpdate();
+                        }
+
+                        con.commit();
                         String encodedUserB = URLEncoder.encode(userB, "UTF-8");
                         response.sendRedirect(
                             request.getContextPath() + "/trades.jsp?userB="
-                            + encodedUserB + "&cardIDOffered=" + selectedCardID
+                            + encodedUserB + "&cardIDOffered=" + cardIDOffered
                         );
                         return;
                     }

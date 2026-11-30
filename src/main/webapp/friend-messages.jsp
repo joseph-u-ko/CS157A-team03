@@ -18,10 +18,6 @@
     String currentUser = (String) session.getAttribute("currentUser");
     String userB = request.getParameter("userB");
 
-    if (userB == null || userB.trim().isEmpty()) {
-        userB = "Friend";
-    }
-
 %>
 
 <html>
@@ -184,7 +180,12 @@
                         String url = "jdbc:mysql://localhost:3306/poketrader?autoReconnect=true&useSSL=false";
                         String user = "root";
                         String password = DBPassword.YOUR_PASSWORD;
-
+                        
+                        String getUser = """
+                        		SELECT otherUser
+                        		FROM users
+                        		WHERE username = ?
+                        		""";
                         String SQL_getMessages = """
                                 SELECT sender, recipient, message
                                 FROM (
@@ -199,7 +200,19 @@
                                 """;
 
                         try (Connection con = DriverManager.getConnection(url, user, password);
+                        	 PreparedStatement statement_getUser = con.prepareStatement(getUser);
                              PreparedStatement statement_getMessages = con.prepareStatement(SQL_getMessages)) {
+                        	
+                        	statement_getUser.setString(1, currentUser);
+                        	try (ResultSet userRs = statement_getUser.executeQuery()) {
+                        		if (userRs.next()) {
+                        			userB = userRs.getString("otherUser");
+                        		    if (userB == null || userB.trim().isEmpty()) {
+                        		        userB = "Friend";
+                        		    }
+                        			
+                        		}
+                        	}
 
                             statement_getMessages.setString(1, currentUser);
                             statement_getMessages.setString(2, userB);
