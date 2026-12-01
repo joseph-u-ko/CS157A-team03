@@ -1,1 +1,2 @@
+DROP SCHEMA poketrader;
 CREATE SCHEMA IF NOT EXISTS poketrader;
