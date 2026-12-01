@@ -77,7 +77,6 @@ public class PackOpenServlet extends HttpServlet {
         String SQL_pullRates = """
         		SELECT rarityClass, quantity, upgradeRate
         		FROM packs
-        		JOIN useRule USING (packID)
         		JOIN ruleCardsByRarity USING (ruleSetID)
         		JOIN rarityClasses USING (rarityClass)
         		WHERE packID = ?

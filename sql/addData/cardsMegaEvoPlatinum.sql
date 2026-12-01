@@ -9,20 +9,20 @@ VALUES
 -- Pack records for the selected expansions.
 -- TRUE is stored as 1 by MySQL when available is TINYINT(1).
 -- Note: 30CC is four characters, so setCode should be CHAR(4) or VARCHAR(4).
-INSERT INTO packs (packName, packID, available, setCode)
+INSERT INTO packs (packName, packID, available, setCode, ruleSetID)
 VALUES
-    ('30th Classic Collection', '30CC', TRUE, 1),
-    ('30th Celebration', '30C', TRUE, 1),
-    ('Pitch Black', 'PBL', TRUE, 1),
-    ('Chaos Rising', 'CRI', TRUE, 1),
-    ('Perfect Order', 'POR', TRUE, 1),
-    ('Ascended Heroes', 'ASC', TRUE, 1),
-    ('Phantasmal Flames', 'PFL', TRUE, 1),
-    ('Mega Evolution', 'MEG', TRUE, 1),
-    ('Arceus', 'ARC', TRUE, 2),
-    ('Supreme Victors', 'SUV', TRUE, 2),
-    ('Rising Rivals', 'RRL', TRUE, 2),
-    ('Platinum', 'PLT', TRUE, 2);
+    ('30th Classic Collection', '30CC', 1, 1, 4),
+    ('30th Celebration', '30C', 1, 1, 3),
+    ('Pitch Black', 'PBL', 1, 1, 1),
+    ('Chaos Rising', 'CRI', 1, 1, 1),
+    ('Perfect Order', 'POR', 1, 1, 1),
+    ('Ascended Heroes', 'ASC', 1, 1, 1),
+    ('Phantasmal Flames', 'PFL', 1, 1, 1),
+    ('Mega Evolution', 'MEG', 1, 1, 1),
+    ('Arceus', 'ARC', 1, 2, 2),
+    ('Supreme Victors', 'SUV', 1, 2, 2),
+    ('Rising Rivals', 'RRL', 1, 2, 2),
+    ('Platinum', 'PLT', 1, 2, 2);
 
 -- Associates every card with the pack for its expansion.
 -- packID values match poketrader_packs_insert.sql.
@@ -3424,22 +3424,6 @@ VALUES
     (2, 'Platinum Era'),
     (3, '30th Celebration'),
     (4, 'Classic Collection');
-
-INSERT INTO useRule
-    (packID, ruleSetID)
-VALUES
-    ('MEG', 1),
-    ('PFL', 1),
-    ('ASC', 1),
-    ('POR', 1),
-    ('CRI', 1),
-    ('PBL', 1),
-    ('PLT', 2),
-    ('RRL', 2),
-    ('SUV', 2),
-    ('ARC', 2),
-    ('30C', 3),
-    ('30CC', 4);
 
 INSERT INTO ruleCardsByRarity
     (ruleSetID, rarityClass, quantity, upgradeRate)

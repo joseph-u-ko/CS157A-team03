@@ -15,6 +15,7 @@ CREATE TABLE packs(
 	packName VARCHAR(255) NOT NULL DEFAULT 'UNDEFINED',
 	available TINYINT(1) NOT NULL DEFAULT 0,
 	setCode INT NOT NULL,
+    ruleSetID INT NOT NULL,
 
 	CONSTRAINT FK_Pack_From_Set
 		FOREIGN KEY(setCode)
@@ -148,22 +149,6 @@ CREATE TABLE users(
         REFERENCES cards(cardID),
 
 	PRIMARY KEY (username)
-);
-
-CREATE TABLE friends (
-	userA VARCHAR(255) NOT NULL,
-	userB VARCHAR(255) NOT NULL,
-	status VARCHAR(255) NOT NULL,
-  
-	CONSTRAINT FK_UserA
-		FOREIGN KEY (userA)
-        REFERENCES users(username),
-	CONSTRAINT FK_UserB
-		FOREIGN KEY (userB)
-        REFERENCES users(username),
-	CONSTRAINT FK_Not_Self
-		CHECK (userA <> userB),
-	PRIMARY KEY (userA, userB)
 );
 
 CREATE TABLE friendMessages (

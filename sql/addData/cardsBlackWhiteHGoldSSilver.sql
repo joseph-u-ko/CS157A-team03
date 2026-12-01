@@ -10,25 +10,25 @@ VALUES
 	(7, 'Black & White', '', 1, 'https://images.pokemontcg.io/bw1/logo.png'),
 	(8, 'HeartGold & SoulSilver', '', 1, 'https://images.pokemontcg.io/hgss1/logo.png');
 
-INSERT INTO packs (packName, packID, available, setCode)
+INSERT INTO packs (packName, packID, available, setCode, ruleSetID)
 VALUES
-	('Black & White', 'BLW', 1, 7),
-	('Emerging Powers', 'EPO', 1, 7),
-	('Noble Victories', 'NVI', 1, 7),
-	('Next Destinies', 'NXD', 1, 7),
-	('Dark Explorers', 'DEX', 1, 7),
-	('Dragons Exalted', 'DRX', 1, 7),
-	('Dragon Vault', 'DRV', 1, 7),
-	('Boundaries Crossed', 'BCR', 1, 7),
-	('Plasma Storm', 'PLS', 1, 7),
-	('Plasma Freeze', 'PLF', 1, 7),
-	('Plasma Blast', 'PLB', 1, 7),
-	('Legendary Treasures', 'LTR', 1, 7),
-	('HeartGold & SoulSilver', 'HS', 1, 8),
-	('HS—Unleashed', 'UL', 1, 8),
-	('HS—Undaunted', 'UD', 1, 8),
-	('HS—Triumphant', 'TM', 1, 8),
-	('Call of Legends', 'CL', 1, 8);
+	('Black & White', 'BLW', 1, 7, 19),
+	('Emerging Powers', 'EPO', 1, 7, 19),
+	('Noble Victories', 'NVI', 1, 7, 19),
+	('Next Destinies', 'NXD', 1, 7, 19),
+	('Dark Explorers', 'DEX', 1, 7, 19),
+	('Dragons Exalted', 'DRX', 1, 7, 19),
+	('Dragon Vault', 'DRV', 1, 7, 19),
+	('Boundaries Crossed', 'BCR', 1, 7, 19),
+	('Plasma Storm', 'PLS', 1, 7, 19),
+	('Plasma Freeze', 'PLF', 1, 7, 19),
+	('Plasma Blast', 'PLB', 1, 7, 19),
+	('Legendary Treasures', 'LTR', 1, 7, 19),
+	('HeartGold & SoulSilver', 'HS', 1, 8, 20),
+	('HS—Unleashed', 'UL', 1, 8, 20),
+	('HS—Undaunted', 'UD', 1, 8, 20),
+	('HS—Triumphant', 'TM', 1, 8, 20),
+	('Call of Legends', 'CL', 1, 8, 21);
 
 INSERT INTO cards (cardID, cardName, cardType, subType, rarity, imageLink, setCode)
 VALUES
@@ -3753,25 +3753,6 @@ VALUES
 	(19, 'Black & White Standard'),
 	(20, 'HeartGold & SoulSilver Standard'),
 	(21, 'Call of Legends');
-
-INSERT INTO useRule (packID, ruleSetID)
-VALUES
-	('BLW', 19),
-	('EPO', 19),
-	('NVI', 19),
-	('NXD', 19),
-	('DEX', 19),
-	('DRX', 19),
-	('BCR', 19),
-	('PLS', 19),
-	('PLF', 19),
-	('PLB', 19),
-	('LTR', 19),
-	('HS', 20),
-	('UL', 20),
-	('UD', 20),
-	('TM', 20),
-	('CL', 21);
 
 INSERT INTO ruleCardsByRarity (ruleSetID, rarityClass, quantity, upgradeRate)
 VALUES

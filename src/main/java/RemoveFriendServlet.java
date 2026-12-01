@@ -68,7 +68,7 @@ public class RemoveFriendServlet extends HttpServlet {
     	
     	// Prepare the SQL statement that reset the trade logs of user and friend
     	String SQL_resetTradeLogs = """
-    			UPDATE trades
+    			UPDATE users
     			SET otherUser = NULL, status = NULL, tradeStatus = NULL, cardIDOffered = NULL
     			WHERE (username = ? AND otherUser = ?) OR (username = ? AND otherUser = ?)
     			""";

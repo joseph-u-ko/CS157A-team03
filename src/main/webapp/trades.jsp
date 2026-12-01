@@ -12,13 +12,13 @@
 
 	String userB = (String) session.getAttribute("userB");
 	String cardIDOfferedString = (String) session.getAttribute("cardIDOffered");
-	int cardIDOffered = -1;
+	int cardIDOffered = 0;
 	if (cardIDOfferedString != null) cardIDOffered = Integer.parseInt(cardIDOfferedString);
     String tradeRequestStatus = null;
     String currentTradeStatus = null;
     String currentCardImageLink = null;
     String otherCardImageLink = null;
-    int otherCardID = -1;
+    int otherCardID = 0;
 
     try {
         Class.forName("com.mysql.cj.jdbc.Driver");
@@ -111,7 +111,7 @@
     boolean tradeDeclined =
         "Declined".equalsIgnoreCase(currentTradeStatus);
     boolean bothCardsSelected =
-        cardIDOffered != -1 && otherCardID != -1;
+        cardIDOffered != 0 && otherCardID != 0;
 %>
 
 <html>

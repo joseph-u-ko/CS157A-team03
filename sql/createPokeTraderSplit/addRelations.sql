@@ -33,17 +33,20 @@ CREATE TABLE owns(
 	PRIMARY KEY (username, cardID)
 );
 
-CREATE TABLE useRule (
-    packID VARCHAR(255) NOT NULL,
-    ruleSetID INT NOT NULL,
-
-    CONSTRAINT FK_UseRule_Pack
-        FOREIGN KEY (packID)
-        REFERENCES packs(packID),
-    CONSTRAINT FK_UseRule_RuleSet
-        FOREIGN KEY (ruleSetID)
-        REFERENCES ruleSets(ruleSetID),
-	PRIMARY KEY (packID)
+CREATE TABLE friends (
+	userA VARCHAR(255) NOT NULL,
+	userB VARCHAR(255) NOT NULL,
+	status VARCHAR(255) NOT NULL,
+  
+	CONSTRAINT FK_UserA
+		FOREIGN KEY (userA)
+        REFERENCES users(username),
+	CONSTRAINT FK_UserB
+		FOREIGN KEY (userB)
+        REFERENCES users(username),
+	CONSTRAINT FK_Not_Self
+		CHECK (userA <> userB),
+	PRIMARY KEY (userA, userB)
 );
 
 CREATE TABLE ruleCardsByRarity (

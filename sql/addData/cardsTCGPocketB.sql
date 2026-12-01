@@ -20,20 +20,20 @@ VALUES
 	(30, 'Ruler of the Skies', '', 1, 'https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/pocket/B4/B4_001_EN.webp'),
 	(31, 'Team Rocket’s Ambition', '', 1, 'https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/pocket/B4a/B4a_001_EN.webp');
 
-INSERT INTO packs (packName, packID, available, setCode)
+INSERT INTO packs (packName, packID, available, setCode, ruleSetID)
 VALUES
-	('Mega Rising — Mega Altaria', 'B1-MEGA-ALTARIA', 1, 22),
-	('Mega Rising — Mega Blaziken', 'B1-MEGA-BLAZIKEN', 1, 22),
-	('Mega Rising — Mega Gyarados', 'B1-MEGA-GYARADOS', 1, 22),
-	('Crimson Blaze — Crimson Blaze', 'B1A-CRIMSON-BLAZE', 1, 23),
-	('Fantastical Parade — Gardevoir', 'B2-GARDEVOIR', 1, 24),
-	('Paldean Wonders — Paldean', 'B2A-PALDEAN', 1, 25),
-	('Mega Shine — Mega Shine', 'B2B-MEGA-SHINE', 1, 26),
-	('Pulsing Aura — Pulsing Aura', 'B3-PULSING-AURA', 1, 27),
-	('Paradox Drive — Paradox Drive', 'B3A-PARADOX-DRIVE', 1, 28),
-	('Everyday Wonders — Everyday Wonders', 'B3B-EVERYDAY-WONDERS', 1, 29),
-	('Ruler of the Skies — Ruler of the Skies', 'B4-RULER-OF-THE-SKIES', 1, 30),
-	('Team Rocket’s Ambition — Team Rocket', 'B4A-TEAM-ROCKET', 1, 31);
+	('Mega Rising — Mega Altaria', 'B1-MEGA-ALTARIA', 1, 22, 28),
+	('Mega Rising — Mega Blaziken', 'B1-MEGA-BLAZIKEN', 1, 22, 28),
+	('Mega Rising — Mega Gyarados', 'B1-MEGA-GYARADOS', 1, 22, 28),
+	('Crimson Blaze — Crimson Blaze', 'B1A-CRIMSON-BLAZE', 1, 23, 28),
+	('Fantastical Parade — Gardevoir', 'B2-GARDEVOIR', 1, 24, 28),
+	('Paldean Wonders — Paldean', 'B2A-PALDEAN', 1, 25, 28),
+	('Mega Shine — Mega Shine', 'B2B-MEGA-SHINE', 1, 26, 28),
+	('Pulsing Aura — Pulsing Aura', 'B3-PULSING-AURA', 1, 27, 28),
+	('Paradox Drive — Paradox Drive', 'B3A-PARADOX-DRIVE', 1, 28, 28),
+	('Everyday Wonders — Everyday Wonders', 'B3B-EVERYDAY-WONDERS', 1, 29, 28),
+	('Ruler of the Skies — Ruler of the Skies', 'B4-RULER-OF-THE-SKIES', 1, 30, 28),
+	('Team Rocket’s Ambition — Team Rocket', 'B4A-TEAM-ROCKET', 1, 31, 28);
 
 INSERT INTO cards (cardID, cardName, cardType, subType, rarity, imageLink, setCode)
 VALUES
@@ -3546,21 +3546,6 @@ VALUES
 INSERT INTO ruleSets (ruleSetID, ruleName)
 VALUES
 	(28, 'TCG Pocket B Series Shiny');
-
-INSERT INTO useRule (packID, ruleSetID)
-VALUES
-	('B1-MEGA-ALTARIA', 28),
-	('B1-MEGA-BLAZIKEN', 28),
-	('B1-MEGA-GYARADOS', 28),
-	('B1A-CRIMSON-BLAZE', 28),
-	('B2-GARDEVOIR', 28),
-	('B2A-PALDEAN', 28),
-	('B2B-MEGA-SHINE', 28),
-	('B3-PULSING-AURA', 28),
-	('B3A-PARADOX-DRIVE', 28),
-	('B3B-EVERYDAY-WONDERS', 28),
-	('B4-RULER-OF-THE-SKIES', 28),
-	('B4A-TEAM-ROCKET', 28);
 
 INSERT INTO ruleCardsByRarity (ruleSetID, rarityClass, quantity, upgradeRate)
 VALUES

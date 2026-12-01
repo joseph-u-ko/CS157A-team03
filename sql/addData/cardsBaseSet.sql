@@ -8,13 +8,13 @@ INSERT INTO sets (setCode, setName, description, available, imageLink)
 VALUES
 	(11, 'Base', '', 1, 'https://images.pokemontcg.io/base1/logo.png');
 
-INSERT INTO packs (packName, packID, available, setCode)
+INSERT INTO packs (packName, packID, available, setCode, ruleSetID)
 VALUES
-	('Base', 'BS', 1, 11),
-	('Jungle', 'JU', 1, 11),
-	('Fossil', 'FO', 1, 11),
-	('Base Set 2', 'B2', 1, 11),
-	('Team Rocket', 'TR', 1, 11);
+	('Base', 'BS', 1, 11, 24),
+	('Jungle', 'JU', 1, 11, 24),
+	('Fossil', 'FO', 1, 11, 24),
+	('Base Set 2', 'B2', 1, 11, 24),
+	('Team Rocket', 'TR', 1, 11, 25);
 
 INSERT INTO cards (cardID, cardName, cardType, subType, rarity, imageLink, setCode)
 VALUES
@@ -872,14 +872,6 @@ INSERT INTO ruleSets (ruleSetID, ruleName)
 VALUES
 	(24, 'Base / Jungle / Fossil / Base Set 2 Standard'),
 	(25, 'Team Rocket Standard');
-
-INSERT INTO useRule (packID, ruleSetID)
-VALUES
-	('BS', 24),
-	('JU', 24),
-	('FO', 24),
-	('B2', 24),
-	('TR', 25);
 
 INSERT INTO ruleCardsByRarity (ruleSetID, rarityClass, quantity, upgradeRate)
 VALUES

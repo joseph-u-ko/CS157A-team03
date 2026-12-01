@@ -2,7 +2,7 @@ USE poketrader;
 -- Sun & Moon and XY dataset.
 -- KSS (Kalos Starter Set) is intentionally excluded.
 -- Energy expansions are not included.
--- Detective Pikachu and Hidden Fates Shiny Vault remain as card packs but intentionally have no useRule entries because they lack Uncommon cards.
+-- Detective Pikachu and Hidden Fates Shiny Vault use dedicated rulesets because their card pools do not follow the standard pack distribution.
 -- Before importing, add these missing rarity names to rarities: Rare Prism Star, Rare Shining, Rare Shiny GX.
 
 INSERT INTO sets (setCode, setName, description, available, imageLink)
@@ -10,39 +10,39 @@ VALUES
 	(5, 'Sun & Moon', '', 1, 'https://images.pokemontcg.io/sm1/logo.png'),
 	(6, 'XY', '', 1, 'https://images.pokemontcg.io/xy1/logo.png');
 
-INSERT INTO packs (packName, packID, available, setCode)
+INSERT INTO packs (packName, packID, available, setCode, ruleSetID)
 VALUES
-	('Sun & Moon', 'SUM', 1, 5),
-	('Guardians Rising', 'GRI', 1, 5),
-	('Burning Shadows', 'BUS', 1, 5),
-	('Shining Legends', 'SLG', 1, 5),
-	('Crimson Invasion', 'CIN', 1, 5),
-	('Ultra Prism', 'UPR', 1, 5),
-	('Forbidden Light', 'FLI', 1, 5),
-	('Celestial Storm', 'CES', 1, 5),
-	('Dragon Majesty', 'DRM', 1, 5),
-	('Lost Thunder', 'LOT', 1, 5),
-	('Team Up', 'TEU', 1, 5),
-	('Detective Pikachu', 'DET', 1, 5),
-	('Unbroken Bonds', 'UNB', 1, 5),
-	('Unified Minds', 'UNM', 1, 5),
-	('Hidden Fates', 'HIF', 1, 5),
-	('Hidden Fates Shiny Vault', 'HIF-SV', 1, 5),
-	('Cosmic Eclipse', 'CEC', 1, 5),
-	('XY', 'XY', 1, 6),
-	('Flashfire', 'FLF', 1, 6),
-	('Furious Fists', 'FFI', 1, 6),
-	('Phantom Forces', 'PHF', 1, 6),
-	('Primal Clash', 'PRC', 1, 6),
-	('Double Crisis', 'DCR', 1, 6),
-	('Roaring Skies', 'ROS', 1, 6),
-	('Ancient Origins', 'AOR', 1, 6),
-	('BREAKthrough', 'BKT', 1, 6),
-	('BREAKpoint', 'BKP', 1, 6),
-	('Generations', 'GEN', 1, 6),
-	('Fates Collide', 'FCO', 1, 6),
-	('Steam Siege', 'STS', 1, 6),
-	('Evolutions', 'EVO', 1, 6);
+	('Sun & Moon', 'SUM', 1, 5, 15),
+	('Guardians Rising', 'GRI', 1, 5, 15),
+	('Burning Shadows', 'BUS', 1, 5, 15),
+	('Shining Legends', 'SLG', 1, 5, 15),
+	('Crimson Invasion', 'CIN', 1, 5, 15),
+	('Ultra Prism', 'UPR', 1, 5, 15),
+	('Forbidden Light', 'FLI', 1, 5, 15),
+	('Celestial Storm', 'CES', 1, 5, 15),
+	('Dragon Majesty', 'DRM', 1, 5, 15),
+	('Lost Thunder', 'LOT', 1, 5, 15),
+	('Team Up', 'TEU', 1, 5, 15),
+	('Detective Pikachu', 'DET', 1, 5, 33),
+	('Unbroken Bonds', 'UNB', 1, 5, 15),
+	('Unified Minds', 'UNM', 1, 5, 15),
+	('Hidden Fates', 'HIF', 1, 5, 15),
+	('Hidden Fates Shiny Vault', 'HIF-SV', 1, 5, 34),
+	('Cosmic Eclipse', 'CEC', 1, 5, 15),
+	('XY', 'XY', 1, 6, 16),
+	('Flashfire', 'FLF', 1, 6, 16),
+	('Furious Fists', 'FFI', 1, 6, 16),
+	('Phantom Forces', 'PHF', 1, 6, 16),
+	('Primal Clash', 'PRC', 1, 6, 16),
+	('Double Crisis', 'DCR', 1, 6, 17),
+	('Roaring Skies', 'ROS', 1, 6, 16),
+	('Ancient Origins', 'AOR', 1, 6, 16),
+	('BREAKthrough', 'BKT', 1, 6, 16),
+	('BREAKpoint', 'BKP', 1, 6, 16),
+	('Generations', 'GEN', 1, 6, 18),
+	('Fates Collide', 'FCO', 1, 6, 16),
+	('Steam Siege', 'STS', 1, 6, 16),
+	('Evolutions', 'EVO', 1, 6, 16);
 
 INSERT INTO cards (cardID, cardName, cardType, subType, rarity, imageLink, setCode)
 VALUES
@@ -8841,39 +8841,9 @@ VALUES
 	(15, 'Sun & Moon Standard'),
 	(16, 'XY Standard'),
 	(17, 'Double Crisis'),
-	(18, 'Generations');
-
-INSERT INTO useRule (packID, ruleSetID)
-VALUES
-	('SUM', 15),
-	('GRI', 15),
-	('BUS', 15),
-	('SLG', 15),
-	('CIN', 15),
-	('UPR', 15),
-	('FLI', 15),
-	('CES', 15),
-	('DRM', 15),
-	('LOT', 15),
-	('TEU', 15),
-	('UNB', 15),
-	('UNM', 15),
-	('HIF', 15),
-	('CEC', 15),
-	('XY', 16),
-	('FLF', 16),
-	('FFI', 16),
-	('PHF', 16),
-	('PRC', 16),
-	('ROS', 16),
-	('AOR', 16),
-	('BKT', 16),
-	('BKP', 16),
-	('FCO', 16),
-	('STS', 16),
-	('EVO', 16),
-	('DCR', 17),
-	('GEN', 18);
+	(18, 'Generations'),
+	(33, 'Detective Pikachu'),
+	(34, 'Hidden Fates Shiny Vault');
 
 INSERT INTO ruleCardsByRarity (ruleSetID, rarityClass, quantity, upgradeRate)
 VALUES
@@ -8896,4 +8866,14 @@ VALUES
 	(18, 'Common', 4, 0.2200),
 	(18, 'Uncommon', 4, 0.2500),
 	(18, 'Holo/Rare', 2, 0.1200),
-	(18, 'Premium Rare', 0, 0.0000);
+	(18, 'Premium Rare', 0, 0.0000),
+-- Detective Pikachu
+	(33, 'Common', 3, 0.1800),
+	(33, 'Uncommon', 0, 1.0000),
+	(33, 'Holo/Rare', 1, 0.0800),
+	(33, 'Premium Rare', 0, 0.0700),
+-- Hidden Fates Shiny Vault
+	(34, 'Common', 0, 1.0000),
+	(34, 'Uncommon', 0, 1.0000),
+	(34, 'Holo/Rare', 0, 1.0000),
+	(34, 'Premium Rare', 1, 0.0000);

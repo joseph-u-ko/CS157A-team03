@@ -9,31 +9,31 @@ VALUES
 	(9, 'Diamond & Pearl', '', 1, 'https://images.pokemontcg.io/dp1/logo.png'),
 	(10, 'EX Ruby & Sapphire', '', 1, 'https://images.pokemontcg.io/ex1/logo.png');
 
-INSERT INTO packs (packName, packID, available, setCode)
+INSERT INTO packs (packName, packID, available, setCode, ruleSetID)
 VALUES
-	('Diamond & Pearl', 'DP', 1, 9),
-	('Mysterious Treasures', 'MT', 1, 9),
-	('Secret Wonders', 'SW', 1, 9),
-	('Great Encounters', 'GE', 1, 9),
-	('Majestic Dawn', 'MD', 1, 9),
-	('Legends Awakened', 'LA', 1, 9),
-	('Stormfront', 'SF', 1, 9),
-	('Ruby & Sapphire', 'RS', 1, 10),
-	('Sandstorm', 'SS', 1, 10),
-	('Dragon', 'DR', 1, 10),
-	('Team Magma vs Team Aqua', 'MA', 1, 10),
-	('Hidden Legends', 'HL', 1, 10),
-	('FireRed & LeafGreen', 'RG', 1, 10),
-	('Team Rocket Returns', 'TRR', 1, 10),
-	('Deoxys', 'DX', 1, 10),
-	('Emerald', 'EM', 1, 10),
-	('Unseen Forces', 'UF', 1, 10),
-	('Delta Species', 'DS', 1, 10),
-	('Legend Maker', 'LM', 1, 10),
-	('Holon Phantoms', 'HP', 1, 10),
-	('Crystal Guardians', 'CG', 1, 10),
-	('Dragon Frontiers', 'DF', 1, 10),
-	('Power Keepers', 'PK', 1, 10);
+	('Diamond & Pearl', 'DP', 1, 9, 22),
+	('Mysterious Treasures', 'MT', 1, 9, 22),
+	('Secret Wonders', 'SW', 1, 9, 22),
+	('Great Encounters', 'GE', 1, 9, 22),
+	('Majestic Dawn', 'MD', 1, 9, 22),
+	('Legends Awakened', 'LA', 1, 9, 22),
+	('Stormfront', 'SF', 1, 9, 22),
+	('Ruby & Sapphire', 'RS', 1, 10, 23),
+	('Sandstorm', 'SS', 1, 10, 23),
+	('Dragon', 'DR', 1, 10, 23),
+	('Team Magma vs Team Aqua', 'MA', 1, 10, 23),
+	('Hidden Legends', 'HL', 1, 10, 23),
+	('FireRed & LeafGreen', 'RG', 1, 10, 23),
+	('Team Rocket Returns', 'TRR', 1, 10, 23),
+	('Deoxys', 'DX', 1, 10, 23),
+	('Emerald', 'EM', 1, 10, 23),
+	('Unseen Forces', 'UF', 1, 10, 23),
+	('Delta Species', 'DS', 1, 10, 23),
+	('Legend Maker', 'LM', 1, 10, 23),
+	('Holon Phantoms', 'HP', 1, 10, 23),
+	('Crystal Guardians', 'CG', 1, 10, 23),
+	('Dragon Frontiers', 'DF', 1, 10, 23),
+	('Power Keepers', 'PK', 1, 10, 23);
 
 INSERT INTO cards (cardID, cardName, cardType, subType, rarity, imageLink, setCode)
 VALUES
@@ -5177,32 +5177,6 @@ INSERT INTO ruleSets (ruleSetID, ruleName)
 VALUES
 	(22, 'Diamond & Pearl Standard'),
 	(23, 'EX Ruby & Sapphire Standard');
-
-INSERT INTO useRule (packID, ruleSetID)
-VALUES
-	('DP', 22),
-	('MT', 22),
-	('SW', 22),
-	('GE', 22),
-	('MD', 22),
-	('LA', 22),
-	('SF', 22),
-	('RS', 23),
-	('SS', 23),
-	('DR', 23),
-	('MA', 23),
-	('HL', 23),
-	('RG', 23),
-	('TRR', 23),
-	('DX', 23),
-	('EM', 23),
-	('UF', 23),
-	('DS', 23),
-	('LM', 23),
-	('HP', 23),
-	('CG', 23),
-	('DF', 23),
-	('PK', 23);
 
 INSERT INTO ruleCardsByRarity (ruleSetID, rarityClass, quantity, upgradeRate)
 VALUES

@@ -21,23 +21,23 @@ VALUES
 	(20, 'Wisdom of Sea and Sky', '', 1, 'https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/pocket/A4/A4_001_EN.webp'),
 	(21, 'Secluded Springs', '', 1, 'https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/pocket/A4a/A4a_001_EN.webp');
 
-INSERT INTO packs (packName, packID, available, setCode)
+INSERT INTO packs (packName, packID, available, setCode, ruleSetID)
 VALUES
-	('Genetic Apex — Charizard', 'A1-CHARIZARD', 1, 12),
-	('Genetic Apex — Mewtwo', 'A1-MEWTWO', 1, 12),
-	('Genetic Apex — Pikachu', 'A1-PIKACHU', 1, 12),
-	('Mythical Island — Mew', 'A1A-MEW', 1, 13),
-	('Space-Time Smackdown — Dialga', 'A2-DIALGA', 1, 14),
-	('Space-Time Smackdown — Palkia', 'A2-PALKIA', 1, 14),
-	('Triumphant Light — Arceus', 'A2A-ARCEUS', 1, 15),
-	('Shining Revelry — Shining', 'A2B-SHINING', 1, 16),
-	('Celestial Guardians — Lunala', 'A3-LUNALA', 1, 17),
-	('Celestial Guardians — Solgaleo', 'A3-SOLGALEO', 1, 17),
-	('Extradimensional Crisis — Extradimensional', 'A3A-EXTRADIMENSIONAL', 1, 18),
-	('Eevee Grove — Eevee', 'A3B-EEVEE', 1, 19),
-	('Wisdom of Sea and Sky — Ho-Oh', 'A4-HO-OH', 1, 20),
-	('Wisdom of Sea and Sky — Lugia', 'A4-LUGIA', 1, 20),
-	('Secluded Springs — Secluded', 'A4A-SECLUDED', 1, 21);
+	('Genetic Apex — Charizard', 'A1-CHARIZARD', 1, 12, 26),
+	('Genetic Apex — Mewtwo', 'A1-MEWTWO', 1, 12, 26),
+	('Genetic Apex — Pikachu', 'A1-PIKACHU', 1, 12, 26),
+	('Mythical Island — Mew', 'A1A-MEW', 1, 13, 26),
+	('Space-Time Smackdown — Dialga', 'A2-DIALGA', 1, 14, 26),
+	('Space-Time Smackdown — Palkia', 'A2-PALKIA', 1, 14, 26),
+	('Triumphant Light — Arceus', 'A2A-ARCEUS', 1, 15, 26),
+	('Shining Revelry — Shining', 'A2B-SHINING', 1, 16, 27),
+	('Celestial Guardians — Lunala', 'A3-LUNALA', 1, 17, 27),
+	('Celestial Guardians — Solgaleo', 'A3-SOLGALEO', 1, 17, 27),
+	('Extradimensional Crisis — Extradimensional', 'A3A-EXTRADIMENSIONAL', 1, 18, 27),
+	('Eevee Grove — Eevee', 'A3B-EEVEE', 1, 19, 27),
+	('Wisdom of Sea and Sky — Ho-Oh', 'A4-HO-OH', 1, 20, 27),
+	('Wisdom of Sea and Sky — Lugia', 'A4-LUGIA', 1, 20, 27),
+	('Secluded Springs — Secluded', 'A4A-SECLUDED', 1, 21, 27);
 
 INSERT INTO cards (cardID, cardName, cardType, subType, rarity, imageLink, setCode)
 VALUES
@@ -3422,24 +3422,6 @@ INSERT INTO ruleSets (ruleSetID, ruleName)
 VALUES
 	(26, 'TCG Pocket A Series Standard'),
 	(27, 'TCG Pocket A Series Shiny');
-
-INSERT INTO useRule (packID, ruleSetID)
-VALUES
-	('A1-CHARIZARD', 26),
-	('A1-MEWTWO', 26),
-	('A1-PIKACHU', 26),
-	('A1A-MEW', 26),
-	('A2-DIALGA', 26),
-	('A2-PALKIA', 26),
-	('A2A-ARCEUS', 26),
-	('A2B-SHINING', 27),
-	('A3-LUNALA', 27),
-	('A3-SOLGALEO', 27),
-	('A3A-EXTRADIMENSIONAL', 27),
-	('A3B-EEVEE', 27),
-	('A4-HO-OH', 27),
-	('A4-LUGIA', 27),
-	('A4A-SECLUDED', 27);
 
 INSERT INTO ruleCardsByRarity (ruleSetID, rarityClass, quantity, upgradeRate)
 VALUES

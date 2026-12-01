@@ -1,7 +1,7 @@
 USE poketrader;
 -- Scarlet & Violet and Sword & Shield dataset.
 -- Energy expansion sve is intentionally excluded.
--- Celebrations, Trainer Gallery, Shining Fates Shiny Vault, and Crown Zenith Galarian Gallery remain as card packs but intentionally have no useRule entries because they lack Common and Uncommon cards.
+-- Crown Zenith Galarian Gallery uses its own premium-card ruleset because it lacks Common and Uncommon cards.
 -- Card rarity values remain the source rarity names; rarityClasses are used only below in ruleCardsByRarity.
 -- Before importing, add these missing rarity names to rarities: ACE SPEC Rare, Black White Rare, Classic Collection, Hyper Rare, Radiant Rare, Rare Rainbow, Rare Shiny, Shiny Rare, Shiny Ultra Rare, Trainer Gallery Rare Holo.
 
@@ -10,48 +10,48 @@ VALUES
 	(3, 'Scarlet & Violet', '', 1, 'https://images.pokemontcg.io/sv1/logo.png'),
 	(4, 'Sword & Shield', '', 1, 'https://images.pokemontcg.io/swsh1/logo.png');
 
-INSERT INTO packs (packName, packID, available, setCode)
+INSERT INTO packs (packName, packID, available, setCode, ruleSetID)
 VALUES
-	('Scarlet & Violet', 'SVI', 1, 3),
-	('Paldea Evolved', 'PAL', 1, 3),
-	('Obsidian Flames', 'OBF', 1, 3),
-	('151', 'MEW', 1, 3),
-	('Paradox Rift', 'PAR', 1, 3),
-	('Paldean Fates', 'PAF', 1, 3),
-	('Temporal Forces', 'TEF', 1, 3),
-	('Twilight Masquerade', 'TWM', 1, 3),
-	('Shrouded Fable', 'SFA', 1, 3),
-	('Stellar Crown', 'SCR', 1, 3),
-	('Surging Sparks', 'SSP', 1, 3),
-	('Prismatic Evolutions', 'PRE', 1, 3),
-	('Journey Together', 'JTG', 1, 3),
-	('Destined Rivals', 'DRI', 1, 3),
-	('Black Bolt', 'BLK', 1, 3),
-	('White Flare', 'WHT', 1, 3),
-	('Sword & Shield', 'SSH', 1, 4),
-	('Rebel Clash', 'RCL', 1, 4),
-	('Darkness Ablaze', 'DAA', 1, 4),
-	('Champion''s Path', 'CPA', 1, 4),
-	('Vivid Voltage', 'VIV', 1, 4),
-	('Shining Fates', 'SHF', 1, 4),
-	('Shining Fates Shiny Vault', 'SHF-SV', 1, 4),
-	('Battle Styles', 'BST', 1, 4),
-	('Chilling Reign', 'CRE', 1, 4),
-	('Evolving Skies', 'EVS', 1, 4),
-	('Celebrations', 'CEL', 1, 4),
-	('Celebrations: Classic Collection', 'CEL-CC', 1, 4),
-	('Fusion Strike', 'FST', 1, 4),
-	('Brilliant Stars', 'BRS', 1, 4),
-	('Brilliant Stars Trainer Gallery', 'BRS-TG', 1, 4),
-	('Astral Radiance', 'ASR', 1, 4),
-	('Astral Radiance Trainer Gallery', 'ASR-TG', 1, 4),
-	('Pokémon GO', 'PGO', 1, 4),
-	('Lost Origin', 'LOR', 1, 4),
-	('Lost Origin Trainer Gallery', 'LOR-TG', 1, 4),
-	('Silver Tempest', 'SIT', 1, 4),
-	('Silver Tempest Trainer Gallery', 'SIT-TG', 1, 4),
-	('Crown Zenith', 'CRZ', 1, 4),
-	('Crown Zenith Galarian Gallery', 'CRZ-GG', 1, 4);
+	('Scarlet & Violet', 'SVI', 1, 3, 10),
+	('Paldea Evolved', 'PAL', 1, 3, 10),
+	('Obsidian Flames', 'OBF', 1, 3, 10),
+	('151', 'MEW', 1, 3, 10),
+	('Paradox Rift', 'PAR', 1, 3, 10),
+	('Paldean Fates', 'PAF', 1, 3, 11),
+	('Temporal Forces', 'TEF', 1, 3, 10),
+	('Twilight Masquerade', 'TWM', 1, 3, 10),
+	('Shrouded Fable', 'SFA', 1, 3, 12),
+	('Stellar Crown', 'SCR', 1, 3, 10),
+	('Surging Sparks', 'SSP', 1, 3, 10),
+	('Prismatic Evolutions', 'PRE', 1, 3, 13),
+	('Journey Together', 'JTG', 1, 3, 10),
+	('Destined Rivals', 'DRI', 1, 3, 10),
+	('Black Bolt', 'BLK', 1, 3, 14),
+	('White Flare', 'WHT', 1, 3, 14),
+	('Sword & Shield', 'SSH', 1, 4, 5),
+	('Rebel Clash', 'RCL', 1, 4, 5),
+	('Darkness Ablaze', 'DAA', 1, 4, 5),
+	('Champion''s Path', 'CPA', 1, 4, 5),
+	('Vivid Voltage', 'VIV', 1, 4, 5),
+	('Shining Fates', 'SHF', 1, 4, 6),
+	('Shining Fates Shiny Vault', 'SHF-SV', 1, 4, 30),
+	('Battle Styles', 'BST', 1, 4, 5),
+	('Chilling Reign', 'CRE', 1, 4, 5),
+	('Evolving Skies', 'EVS', 1, 4, 5),
+	('Celebrations', 'CEL', 1, 4, 31),
+	('Celebrations: Classic Collection', 'CEL-CC', 1, 4, 7),
+	('Fusion Strike', 'FST', 1, 4, 5),
+	('Brilliant Stars', 'BRS', 1, 4, 5),
+	('Brilliant Stars Trainer Gallery', 'BRS-TG', 1, 4, 29),
+	('Astral Radiance', 'ASR', 1, 4, 5),
+	('Astral Radiance Trainer Gallery', 'ASR-TG', 1, 4, 29),
+	('Pokémon GO', 'PGO', 1, 4, 8),
+	('Lost Origin', 'LOR', 1, 4, 5),
+	('Lost Origin Trainer Gallery', 'LOR-TG', 1, 4, 29),
+	('Silver Tempest', 'SIT', 1, 4, 5),
+	('Silver Tempest Trainer Gallery', 'SIT-TG', 1, 4, 29),
+	('Crown Zenith', 'CRZ', 1, 4, 9),
+	('Crown Zenith Galarian Gallery', 'CRZ-GG', 1, 4, 32);
 
 INSERT INTO cards (cardID, cardName, cardType, subType, rarity, imageLink, setCode)
 VALUES
@@ -13624,43 +13624,11 @@ VALUES
 	(11, 'Paldean Fates'),
 	(12, 'Shrouded Fable'),
 	(13, 'Prismatic Evolutions'),
-	(14, 'Black Bolt / White Flare');
-
-INSERT INTO useRule (packID, ruleSetID)
-VALUES
-	('SSH', 5),
-	('RCL', 5),
-	('DAA', 5),
-	('CPA', 5),
-	('VIV', 5),
-	('BST', 5),
-	('CRE', 5),
-	('EVS', 5),
-	('FST', 5),
-	('BRS', 5),
-	('ASR', 5),
-	('LOR', 5),
-	('SIT', 5),
-	('SHF', 6),
-	('CEL-CC', 7),
-	('PGO', 8),
-	('CRZ', 9),
-	('SVI', 10),
-	('PAL', 10),
-	('OBF', 10),
-	('MEW', 10),
-	('PAR', 10),
-	('TEF', 10),
-	('TWM', 10),
-	('SCR', 10),
-	('SSP', 10),
-	('JTG', 10),
-	('DRI', 10),
-	('PAF', 11),
-	('SFA', 12),
-	('PRE', 13),
-	('BLK', 14),
-	('WHT', 14);
+	(14, 'Black Bolt / White Flare'),
+	(29, 'Trainer Gallery'),
+	(30, 'Shining Fates Shiny Vault'),
+	(31, 'Celebrations'),
+	(32, 'Crown Zenith Galarian Gallery');
 
 INSERT INTO ruleCardsByRarity (ruleSetID, rarityClass, quantity, upgradeRate)
 VALUES
@@ -13722,4 +13690,24 @@ VALUES
 	(14, 'Uncommon', 3, 0.2200),
 	(14, 'Holo/Rare', 3, 0.1000),
 	(14, 'Premium Rare', 0, 0.0700),
-	(14, 'Chase Rare', 0, 0.0000);
+	(14, 'Chase Rare', 0, 0.0000),
+-- Trainer Gallery
+	(29, 'Common', 0, 1.0000),
+	(29, 'Uncommon', 0, 1.0000),
+	(29, 'Holo/Rare', 0, 1.0000),
+	(29, 'Premium Rare', 1, 0.0000),
+-- Shining Fates Shiny Vault
+	(30, 'Common', 0, 1.0000),
+	(30, 'Uncommon', 0, 1.0000),
+	(30, 'Holo/Rare', 0, 1.0000),
+	(30, 'Premium Rare', 1, 0.0000),
+-- Celebrations
+	(31, 'Common', 0, 1.0000),
+	(31, 'Uncommon', 0, 1.0000),
+	(31, 'Holo/Rare', 4, 0.0000),
+	(31, 'Premium Rare', 0, 0.0000),
+-- Crown Zenith Galarian Gallery
+	(32, 'Common', 0, 1.0000),
+	(32, 'Uncommon', 0, 1.0000),
+	(32, 'Holo/Rare', 0, 1.0000),
+	(32, 'Premium Rare', 1, 0.0000);
