@@ -34,10 +34,10 @@ You may also use the manual creation through `/sql/createPokeTraderSplit` and `/
 3. Place all downloaded files into corresponding project directories
    - `.jsp` and `.css` files go in webapp folder
    - `.java` files go in java folder
-   - Note: For `jbcrypt-0.4.jar`, you can leave the JAR file anywhere, but it is recommended to keep it close to the project directory (e.g. If your project directory looks like CS157A/semester_project/poketrader, put the jar file in CS157A/semester_project).
+   - Note: For `jbcrypt-0.4.jar`, you can leave the JAR file anywhere, but it is recommended to keep it close to the project directory (e.g. If your project directory looks like `CS157A/semester_project/poketrader`, put the jar file in `CS157A/semester_project`).
 
 4. Right-click on project --> Build Path --> Configure Build Path --> Click Classpath --> Add External Jar --> Add the jbcrypt-0.4.jar
    - Note: If `jbcrypt-0.4.jar` is not in `src/main/webapp/WEB-INF/lib`, add the `WEB-INF/lib` folders manually to the project explorer directory and add the jar file inside of lib. 
 5. Create a new server (select Tomcat v10.1)<br>
 6. Start server<br>
-7. Run login_and_signup.jsp and select "Run on Server"
+7. Run `login_and_signup.jsp` by selecting "Run on Server"
