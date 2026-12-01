@@ -82,7 +82,7 @@ public class TradeActionServlet extends HttpServlet {
     			""";
     	String SQL_updateToDeclined = """
     			UPDATE users
-    			SET tradeStatus = Declined
+    			SET tradeStatus = "Declined"
     			WHERE username = ?
     			""";
     	
