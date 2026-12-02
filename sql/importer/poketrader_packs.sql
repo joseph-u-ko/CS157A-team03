@@ -31,7 +31,6 @@ CREATE TABLE `packs` (
   `setCode` int NOT NULL,
   `ruleSetID` int NOT NULL,
   PRIMARY KEY (`packID`),
-  UNIQUE KEY `packID` (`packID`,`setCode`),
   KEY `FK_Pack_From_Set` (`setCode`),
   CONSTRAINT `FK_Pack_From_Set` FOREIGN KEY (`setCode`) REFERENCES `sets` (`setCode`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
