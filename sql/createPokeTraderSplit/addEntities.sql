@@ -20,8 +20,7 @@ CREATE TABLE packs(
 	CONSTRAINT FK_Pack_From_Set
 		FOREIGN KEY(setCode)
         REFERENCES sets(setCode),
-	PRIMARY KEY (packID),
-	UNIQUE(packID, setCode)
+	PRIMARY KEY (packID)
 );
 
 CREATE TABLE rarityClasses(
