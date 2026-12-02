@@ -33,7 +33,6 @@ CREATE TABLE `cards` (
   `imageLink` tinytext,
   `setCode` int NOT NULL,
   PRIMARY KEY (`cardID`),
-  UNIQUE KEY `cardID` (`cardID`,`setCode`),
   KEY `FK_Card_From_Set` (`setCode`),
   KEY `FK_Card_Rarity` (`rarity`),
   CONSTRAINT `FK_Card_From_Set` FOREIGN KEY (`setCode`) REFERENCES `sets` (`setCode`),

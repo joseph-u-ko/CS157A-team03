@@ -121,8 +121,7 @@ CREATE TABLE cards(
 	CONSTRAINT FK_Card_Rarity
 		FOREIGN KEY(rarity)
         REFERENCES rarities(rarityName),
-	PRIMARY KEY (cardID),
-    UNIQUE (cardID, setCode)
+	PRIMARY KEY (cardID)
 );
 
 CREATE TABLE users(

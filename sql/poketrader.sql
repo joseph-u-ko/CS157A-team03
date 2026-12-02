@@ -35,7 +35,6 @@ CREATE TABLE `cards` (
   `imageLink` tinytext,
   `setCode` int NOT NULL,
   PRIMARY KEY (`cardID`),
-  UNIQUE KEY `cardID` (`cardID`,`setCode`),
   KEY `FK_Card_From_Set` (`setCode`),
   KEY `FK_Card_Rarity` (`rarity`),
   CONSTRAINT `FK_Card_From_Set` FOREIGN KEY (`setCode`) REFERENCES `sets` (`setCode`),
@@ -187,7 +186,6 @@ CREATE TABLE `packs` (
   `setCode` int NOT NULL,
   `ruleSetID` int NOT NULL,
   PRIMARY KEY (`packID`),
-  UNIQUE KEY `packID` (`packID`,`setCode`),
   KEY `FK_Pack_From_Set` (`setCode`),
   CONSTRAINT `FK_Pack_From_Set` FOREIGN KEY (`setCode`) REFERENCES `sets` (`setCode`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
