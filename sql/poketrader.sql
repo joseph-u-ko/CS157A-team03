@@ -17,6 +17,10 @@
 SET @MYSQLDUMP_TEMP_LOG_BIN = @@SESSION.SQL_LOG_BIN;
 SET @@SESSION.SQL_LOG_BIN= 0;
 
+DROP SCHEMA IF EXISTS poketrader;
+CREATE SCHEMA IF NOT EXISTS poketrader;
+USE poketrader;
+
 --
 -- Table structure for table `cards`
 --
