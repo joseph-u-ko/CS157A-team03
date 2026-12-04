@@ -19,8 +19,8 @@ External Libraries
 
 # MySQL Database Management System (`/sql`)
 Open MySQL Workbench to import the database schema and system data. Data entries include various sets across Pokémon's 30 years of TCG sets from Base Set to 30th Celebration. We also added the cards from a more recent mobile game TCG Pocket.
-- To import the database in one go, use `/sql/poketrader.sql`, which is a self-contained file. All schemas and system data can be imported by running this SQL file. Existing users, owned cards, trades, and friend data that were exported into this file will also be imported.
-- In `/sql/importer`, each schema can be imported individually. It is recommended you use the self-contained file though.
+
+To import the database in one go, use `/sql/poketrader.sql`, which is a self-contained file. All schemas and system data can be imported by running this SQL file. Existing users, owned cards, trades, and friend data that were exported into this file will also be imported.
 
 You may also use the manual creation through `/sql/createPokeTraderSplit` and `/sql/addData`, which will generate a fresh database. This means that there will be no entries in user-dependent tables such as users, owned cards, and friends. If you choose to start a fresh database this way, please follow the instructions exactly in order.
 1. Create the schema: The following can be done manually, but `createPokeTraderSplit/createEmptySchema.sql` will generate the schema into MySQL.
