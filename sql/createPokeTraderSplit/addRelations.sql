@@ -4,16 +4,7 @@ CREATE TABLE contains(
 	packID VARCHAR(255) NOT NULL,
 	cardID INT NOT NULL,
 	setCode INT NOT NULL,
-
-	CONSTRAINT FK_Contains_Pack
-		FOREIGN KEY(packID, setCode)
-        REFERENCES packs(packID, setCode),
-	CONSTRAINT FK_Contains_Card
-		FOREIGN KEY(cardID, setCode)
-        REFERENCES cards(cardID, setCode),
-	CONSTRAINT FK_Contains_Set
-		FOREIGN KEY(setCode)
-        REFERENCES sets(setCode),
+    
     PRIMARY KEY (packID, cardID)
 );
 
