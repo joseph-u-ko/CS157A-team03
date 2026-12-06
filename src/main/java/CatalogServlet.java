@@ -156,6 +156,8 @@ public class CatalogServlet extends HttpServlet {
             session.setAttribute("cardsFoundCat", cardsFound); // setting accurate values
             session.setAttribute("selLimit", limit); // ensuring box stays checked
             session.setAttribute("search", card); // making sure that search check in JSP works appropriately
+            session.setAttribute("setChosen", set);
+            session.setAttribute("packChosen", pack);
             
                
             rs.close();

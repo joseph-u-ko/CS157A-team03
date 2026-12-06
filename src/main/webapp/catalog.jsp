@@ -9,14 +9,6 @@
         return; // Stop further execution of the JSP
     }
 %>
-<%!
-	
-	private static String h(String s) {
-		if (s == null) return "";
-		return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
-				.replace("\"", "&quot;").replace("'", "&#39;");
-	}
-%>
 <!DOCTYPE html>
 <html>
 	<head>
@@ -64,14 +56,56 @@
 	Boolean selLimit = (Boolean) session.getAttribute("selLimit"); // will reference this from servlet, makes sure box stays checked reflecting what the user should be seeing
 	boolean limitChecked = (selLimit == null) || selLimit;
 	
-	String search = (String) session.getAttribute("search");
+	//String search = (String) session.getAttribute("search");
 
 	ArrayList<Set> setNames = new ArrayList<Set>();
 	ArrayList<Pack> packNames = new ArrayList<Pack>();
 	
-	if (search == null) search = "";
+	//if (search == null) {
+	//	search = "";
+	//}
 
 %>
+
+<%-- This is primarily to keep the search that was made in the search bar and filtering boxes; important methods .getParameter() and .getString() --%>
+<%
+
+	// Notes to understand .getParameter() and .getAttribtue() 
+	// .getParameter() --> the filtering done in JSP currently, or it checks the URL (refresh still keeps the search contents)
+	// .getAttribute() checks what was saved y .setAttribute(), which in our case is from the Servlet
+
+	String setChosen = request.getParameter("setCode"); // This will be read from the URL directly, or from the FORM, which is what the browser sends to the server
+	// We need to store it to keep Set chosen even after refresh to select Pack (URL updates)
+	if (setChosen == null) {
+		setChosen = (String) session.getAttribute("setChosen"); // saves to session
+	}
+	if (setChosen == null) { // chceking again, since it could be that the session also did not have a saved set
+		setChosen = "";
+	} // now we can check is setChosen is empty in our SQL query before we run it; this will ensure that we do not unnecessarily run the pack query
+	
+	// Will do the same with Search - want to keep it filled
+	// we will check in another string if there was a sear
+	// Search will work without this, but will reflect to user that their search is filled 
+	// replaced previous search system
+	String search = request.getParameter("cardName");
+	
+	if (search == null) {
+		search = (String) session.getAttribute("search");
+	}
+	if (search == null){
+		search = "";
+	}
+	
+	String packChosen = request.getParameter("packID");
+	if (packChosen  == null) {
+		packChosen = (String) session.getAttribute("packChosen");
+	}
+	if (packChosen == null){
+		packChosen = "";
+	}
+	
+%>
+
 
 <%
 	String SQL_getSets = """
@@ -83,21 +117,26 @@
 	String SQL_getPacks = """
 		SELECT packName, packID, setCode
 		FROM packs
+		WHERE setCode = ?
 		ORDER BY packName
 	""";
 
 	try (Connection connection = DriverManager.getConnection(db, user, password);
 			PreparedStatement statement_getSets = connection.prepareStatement(SQL_getSets);
 			PreparedStatement statement_getPacks = connection.prepareStatement(SQL_getPacks)) {
+		String code = "";
 
 		try (ResultSet rs1 = statement_getSets.executeQuery()) {
 			while (rs1.next()){
 				setNames.add(new Set(rs1.getString("setCode"), rs1.getString("setName")));
 			}
 		}
-		try (ResultSet rs2 = statement_getPacks.executeQuery()) {
-			while (rs2.next()){
-				packNames.add(new Pack(rs2.getString("packName"), rs2.getString("packID"), 0, rs2.getString("setCode")));
+		if (setChosen.isEmpty() == false) {
+			statement_getPacks.setString(1, setChosen); // Setting pack to be filtered to a particular setCode
+			try (ResultSet rs2 = statement_getPacks.executeQuery()) {
+				while (rs2.next()){
+					packNames.add(new Pack(rs2.getString("packName"), rs2.getString("packID"), 0, rs2.getString("setCode")));
+				}
 			}
 		}
 	}
@@ -109,24 +148,46 @@
 	<%-- Search bar + set dropdown + pack dropdown + limit checkbox --%>
 	<div style="width: 800px; background-color: white; border-radius: 5px; border: 2px solid #333; padding: 10px; margin: 25px auto 0 auto; text-align: center;">
 		<form action="catalog" method="post" style="margin: 0;">
-			<input type="text" name="cardName" value="<%= search %>" placeholder="Search card name">
+			<input type="text" name="cardName" value="<%= search %>" placeholder="Search card name"> <!-- cardName, is what we use to .getParameter() -->
 			
 			<%-- Set dropdown: shows "setName - setCode", submits the setCode --%>
 			<select name="setCode" id="setSelect">
-				<option value="">All sets</option>
+				<option value="">All sets</option> <!-- this means that a empty string is equal to all sets -->
 <%
 	for (Set s : setNames) {
-		String code = String.valueOf(s.setCode());
+		String code = s.setCode();
+		String name = s.setName();
+		String selected = "";
+		if (code.equals(setChosen)){
+			selected = " selected"; // need to do this for HTML
+		}
 %>
-				<option value="<%= code %>"><%= h(s.setName()) %> - <%= code %></option>
+				<option value="<%= code %>"<%= selected %>><%= name %> - <%= code %></option>
 <%
 	}
 %>
 			</select>
 
 			<%-- Pack dropdown: grayed out until a set is chosen (a disabled select is not submitted) --%>
-			<select name="packID" id="packSelect" disabled>
+			<select name="packID" id="packSelect"<%= setChosen.isEmpty() ? " disabled" : "" %>>
+<% if (setChosen.isEmpty()) { %>
 				<option value="">Select a set first</option>
+<% } else { %>
+				<option value="">All packs</option>
+<%
+	for (Pack p : packNames) {
+		String id = p.packID();
+		String packLabel = p.packName();
+		String packSelected = "";
+		if (id.equals(packChosen)) {
+			packSelected = " selected";
+		}
+%>
+				<option value="<%= id %>"<%= packSelected %>><%= packLabel %></option>
+<%
+	}
+}
+%>
 			</select>
 
 			<button type="submit">Search</button>
@@ -140,44 +201,13 @@
 		</form>
 	</div>
 
-	<%-- Every pack, tagged with its setCode, for the script below --%>
-	<div id="packData" style="display:none;">
-<%
-	for (Pack p : packNames) {
-%>
-		<div data-set="<%= p.setCode() %>" data-id="<%= p.packID() %>" data-name="<%= h(p.packName()) %>"></div>
-<%
-	}
-%>
-	</div>
-
 	<script>
-		var setSelect = document.getElementById('setSelect');
-		var packSelect = document.getElementById('packSelect');
-		var packItems = Array.prototype.slice.call(document.querySelectorAll('#packData > div'));
-
-		function updatePacks() {
-			packSelect.innerHTML = '';
-
-			// No set chosen: grayed out and unselectable
-			if (setSelect.value === '') {
-				packSelect.add(new Option('Select a set first', ''));
-				packSelect.disabled = true;
-				return;
-			}
-
-			// Set chosen: enable and show only that set's packs
-			packSelect.add(new Option('All packs', ''));
-			packItems.forEach(function (el) {
-				if (el.dataset.set === setSelect.value) {   // Review this, see if we can split this part into Servlet (not sure if possible)
-					packSelect.add(new Option(el.dataset.name, el.dataset.id));
-				}
-			});
-			packSelect.disabled = false;
-		}
-
-		setSelect.addEventListener('change', updatePacks);
-		updatePacks();
+		// Reload with the chosen set in the URL so the JSP can run the filtered pack query
+		document.getElementById('setSelect').addEventListener('change', function () {
+			var name = document.querySelector('input[name="cardName"]').value;
+			window.location.href = 'catalog.jsp?setCode=' + encodeURIComponent(this.value)
+				+ '&cardName=' + encodeURIComponent(name);
+		});
 	</script>
 
 <% if ((found != null) && (!found) && !search.isEmpty()) { %>
@@ -231,12 +261,12 @@
 		for (Card c : cards) {
 %>
 		<div
-			data-name="<%= h(c.getCardName()) %>"
-			data-type="<%= h(c.getCardType()) %>"
-			data-sub="<%= h(c.getSubType()) %>"
-			data-rarity="<%= h(c.getRarity()) %>"
-			data-set="<%= h(c.getSetName()) %>"
-			data-img="<%= h(c.getImageLink()) %>">
+			data-name="<%= c.getCardName() %>"
+			data-type="<%= c.getCardType() %>"
+			data-sub="<%= c.getSubType() %>"
+			data-rarity="<%= c.getRarity() %>"
+			data-set="<%= c.getSetName() %>"
+			data-img="<%= c.getImageLink() %>">
 		</div>
 <%
 		}
