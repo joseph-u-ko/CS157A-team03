@@ -34,8 +34,8 @@ You may also use the manual creation through `/sql/createSchema`, which will gen
 1. Create a Dynamic Web Project in Eclipse.<br>
 2. Download all `.jsp`, `.css`, and `.java` files in webapp and java folders, and also download the external JAR, `jbcrypt-0.4.jar`, found in `/external_libraries`.<br>
 3. Place all downloaded files into corresponding project directories
-   - `.jsp` and `.css` files go in webapp folder
-   - `.java` files go in java folder
+   - `.jsp` and `.css` files go in `/webapp` folder
+   - `.java` files go in `/java` folder
    - Note: For `jbcrypt-0.4.jar`, you can leave the JAR file anywhere, but it is recommended to keep it close to the project directory (e.g. If your project directory looks like `CS157A/semester_project/poketrader`, put the jar file in `CS157A/semester_project`).
 
 4. Right-click on project --> Build Path --> Configure Build Path --> Click Classpath --> Add External Jar --> Add the jbcrypt-0.4.jar
