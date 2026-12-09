@@ -29,7 +29,7 @@ You may also use the manual creation through `/sql/createSchema`, which will gen
 3. Add relation sets: Run `/createSchema/addRelations.sql`. This will add the relations between two or more entity sets in the database.
 4. Finally, you may add the datasets in `/createSchema/addData`. Batches of cards are spread across several files.
 
-There is a version of poketrader that has imported data (i.e. users, binders with cards, messages, and trades) that you can run through `sql/poketraderWithData` if you don't want to manually create the entries.
+There is a version of poketrader that has imported data (i.e. users, binders with cards, messages, and trades) that you can run through `sql/poketraderWithData.sql` if you don't want to manually create the entries.
 
 # Eclipse Project (`/src`)
 1. Create a Dynamic Web Project in Eclipse.<br>
