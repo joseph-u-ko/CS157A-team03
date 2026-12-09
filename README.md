@@ -21,6 +21,7 @@ External Libraries
 Open MySQL Workbench to import the database schema and system data. Data entries include various sets across Pokémon's 30 years of TCG sets from Base Set to 30th Celebration. We also added the cards from a more recent mobile game TCG Pocket.
 
 To import the database in one go, use `/sql/poketrader.sql`, which is a self-contained file. All schemas and system data can be imported by running this SQL file. This file contains only set-pack-card data and pull rate rule sets.
+
 To import the database with pre-existing entries for user-related entities, use `<name>.sql`, which is a self-contained file. Existing users, owned cards, trades, and friend data that were exported into this file will also be imported along with the set-pack-card data and pull rate rule sets.
 
 You may also use the manual creation through `/sql/createSchema`, which will generate a fresh database. This means that there will be no entries in user-dependent tables such as users, owned cards, and friends. If you choose to start a fresh database this way, please follow the instructions exactly in order.
