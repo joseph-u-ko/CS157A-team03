@@ -20,13 +20,14 @@ External Libraries
 # MySQL Database Management System (`/sql`)
 Open MySQL Workbench to import the database schema and system data. Data entries include various sets across Pokémon's 30 years of TCG sets from Base Set to 30th Celebration. We also added the cards from a more recent mobile game TCG Pocket.
 
-To import the database in one go, use `/sql/poketrader.sql`, which is a self-contained file. All schemas and system data can be imported by running this SQL file. Existing users, owned cards, trades, and friend data that were exported into this file will also be imported.
+To import the database in one go, use `/sql/poketrader.sql`, which is a self-contained file. All schemas and system data can be imported by running this SQL file. This file contains only set-pack-card data and pull rate rule sets.
+To import the database with pre-existing entries for user-related entities, use `<name>.sql`, which is a self-contained file. Existing users, owned cards, trades, and friend data that were exported into this file will also be imported along with the set-pack-card data and pull rate rule sets.
 
-You may also use the manual creation through `/sql/createPokeTraderSplit` and `/sql/addData`, which will generate a fresh database. This means that there will be no entries in user-dependent tables such as users, owned cards, and friends. If you choose to start a fresh database this way, please follow the instructions exactly in order.
-1. Create the schema: The following can be done manually, but `createPokeTraderSplit/createEmptySchema.sql` will generate the schema into MySQL.
-2. Add entity sets: Run `/createPokeTraderSplit/addEntities.sql`. This will add the necessary entity sets for the database. This includes rarity classes and rarity mapping.
-3. Add relation sets: Run `/createPokeTraderSplit/addRelations.sql`. This will add the relations between two or more entity sets in the database.
-4. Finally, you may add the datasets in `/addData`. Batches of cards are spread across several files.
+You may also use the manual creation through `/sql/createSchema`, which will generate a fresh database. This means that there will be no entries in user-dependent tables such as users, owned cards, and friends. If you choose to start a fresh database this way, please follow the instructions exactly in order.
+1. Create the schema: The following can be done manually, but `/createSchema/createEmptySchema.sql` will generate the schema into MySQL.
+2. Add entity sets: Run `/createSchema/addEntities.sql`. This will add the necessary entity sets for the database. This includes rarity classes and rarity mapping.
+3. Add relation sets: Run `/createSchema/addRelations.sql`. This will add the relations between two or more entity sets in the database.
+4. Finally, you may add the datasets in `/createSchema/addData`. Batches of cards are spread across several files.
 
 # Eclipse Project (`/src`)
 1. Create a Dynamic Web Project in Eclipse.<br>
