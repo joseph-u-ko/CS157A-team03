@@ -10,11 +10,10 @@ Our specific innovation is to provide more variety to enjoy the Pokémon Trading
 
 ## Project Download Instructions -
 Requirements:
-- Eclipse IDE
-- Tomcat v10.1
-- MySQL
-- MySQL Workbench
-External Libraries
+- Eclipse IDE: https://eclipseide.org/
+- Apache Tomcat v10.1: https://tomcat.apache.org/
+- MySQL Workbench: https://www.mysql.com/products/workbench/
+- MySQL connector: https://dev.mysql.com/downloads/connector/j/5.1.html
 - jbcrypt-0.4.jar (find this in `external_libaries/`)
 
 # MySQL Database Management System (`/sql`)
@@ -30,6 +29,8 @@ You may also use the manual creation through `/sql/createSchema`, which will gen
 3. Add relation sets: Run `/createSchema/addRelations.sql`. This will add the relations between two or more entity sets in the database.
 4. Finally, you may add the datasets in `/createSchema/addData`. Batches of cards are spread across several files.
 
+There is a version of poketrader that has imported data (i.e. users, binders with cards, messages, and trades) that you can run through `sql/poketraderWithData` if you don't want to manually create the entries.
+
 # Eclipse Project (`/src`)
 1. Create a Dynamic Web Project in Eclipse.<br>
 2. Download all `.jsp`, `.css`, and `.java` files in webapp and java folders, and also download the external JAR, `jbcrypt-0.4.jar`, found in `/external_libraries`.<br>
@@ -38,8 +39,18 @@ You may also use the manual creation through `/sql/createSchema`, which will gen
    - `.java` files go in `/java` folder
    - Note: For `jbcrypt-0.4.jar`, you can leave the JAR file anywhere, but it is recommended to keep it close to the project directory (e.g. If your project directory looks like `CS157A/semester_project/poketrader`, put the jar file in `CS157A/semester_project`).
 
-4. Right-click on project --> Build Path --> Configure Build Path --> Click Classpath --> Add External Jar --> Add the jbcrypt-0.4.jar
-   - Note: If `jbcrypt-0.4.jar` is not in `src/main/webapp/WEB-INF/lib`, add the `WEB-INF/lib` folders manually to the project explorer directory and add the jar file inside of lib. 
-5. Create a new server (select Tomcat v10.1)<br>
-6. Start server<br>
-7. Run `login_and_signup.jsp` by selecting "Run on Server"
+4. Right-click on project --> Build Path --> Configure Build Path --> Click Classpath --> Add External Jar --> Add the following files:
+   - Your MySQL connector jar file
+      - Looks like this: mysql-connector-java-java-5.1.48.jar (or a later version) 
+   - jbcrypt-0.4.jar
+      - Note: If `jbcrypt-0.4.jar` is not in `src/main/webapp/WEB-INF/lib`, add the `WEB-INF/lib` folders manually to the project explorer directory and add the jar file inside of lib.
+    
+5. Make any changes to password
+   - In src/main/poketraderInfo, open DBPassword.java and change the password to your localhost password according to your local database (e.g. on MySQL Workbench).
+6. Connect Eclipse to Apache Tomcat server
+   - In Eclipse, navigate to Window → Preferences →  Server → Runtime Environments
+   - Click “Add…” and select the appropriate Apache Tomcat version.
+   - Browse to the Tomcat installation directory and click “Finish”
+   - Go to Window → Show View → Servers (or create a new view)
+   - Right-click in the “Servers” view and select “New → Server”
+7. Run login_and_signup.jsp by selecting "Run on Server" and use the Tomcat server instance as the server
